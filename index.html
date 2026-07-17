@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Icon Maker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>✨ 3D Icon Maker</h1>
+            <p>Create stunning 3D icons with effects and download as PNG</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Canvas Area -->
+            <div class="canvas-section">
+                <div id="canvas-container" class="canvas-container"></div>
+                <div class="canvas-controls">
+                    <button id="rotate-left" class="control-btn" title="Rotate Left">⬅️</button>
+                    <button id="rotate-right" class="control-btn" title="Rotate Right">➡️</button>
+                    <button id="rotate-up" class="control-btn" title="Rotate Up">⬆️</button>
+                    <button id="rotate-down" class="control-btn" title="Rotate Down">⬇️</button>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <!-- Models Section -->
+                <div class="panel-section">
+                    <h2>Models</h2>
+                    <div class="model-grid">
+                        <button class="model-btn" data-model="cd">💿 CD/Disc</button>
+                        <button class="model-btn" data-model="note">🎵 Music Note</button>
+                        <button class="model-btn" data-model="crt-tv">📺 CRT TV</button>
+                        <button class="model-btn" data-model="flat-tv">📱 Flat TV</button>
+                        <button class="model-btn" data-model="flip-phone">📞 Flip Phone</button>
+                        <button class="model-btn" data-model="smartphone">📱 Smartphone</button>
+                        <button class="model-btn" data-model="laptop">💻 Laptop</button>
+                        <button class="model-btn" data-model="camera">📷 Camera</button>
+                        <button class="model-btn" data-model="paint-brush">🎨 Paint Brush</button>
+                        <button class="model-btn" data-model="paint-bucket">🪣 Paint Bucket</button>
+                        <button class="model-btn" data-model="cube">🎲 Cube</button>
+                        <button class="model-btn" data-model="pyramid">🔺 Pyramid</button>
+                    </div>
+                </div>
+
+                <!-- Colors Section -->
+                <div class="panel-section">
+                    <h2>Colors</h2>
+                    <div class="color-section">
+                        <div class="color-picker-group">
+                            <label>Primary Color:</label>
+                            <input type="color" id="primary-color" value="#FF6B6B">
+                        </div>
+                        <div class="color-picker-group">
+                            <label>Secondary Color:</label>
+                            <input type="color" id="secondary-color" value="#4ECDC4">
+                        </div>
+                        <div class="color-picker-group">
+                            <label>Accent Color:</label>
+                            <input type="color" id="accent-color" value="#FFE66D">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Effects Section -->
+                <div class="panel-section">
+                    <h2>Effects</h2>
+                    <div class="effects-section">
+                        <div class="effect-control">
+                            <label>
+                                <input type="checkbox" id="glossy-effect" class="effect-checkbox">
+                                ✨ Glossy Glass
+                            </label>
+                        </div>
+                        <div class="effect-control">
+                            <label>
+                                <input type="checkbox" id="shine-effect" class="effect-checkbox">
+                                💫 Shine
+                            </label>
+                        </div>
+                        <div class="effect-control">
+                            <label>
+                                <input type="checkbox" id="glow-effect" class="effect-checkbox">
+                                🌟 Glow
+                            </label>
+                        </div>
+                        <div class="effect-control">
+                            <label>
+                                <input type="checkbox" id="shadow-effect" class="effect-checkbox" checked>
+                                🌑 Shadow
+                            </label>
+                        </div>
+                        <div class="effect-control">
+                            <label>Rotation Speed:</label>
+                            <input type="range" id="rotation-speed" min="0" max="5" value="2" step="0.5">
+                        </div>
+                        <div class="effect-control">
+                            <label>Background:</label>
+                            <select id="background-type">
+                                <option value="gradient">Gradient</option>
+                                <option value="solid">Solid Color</option>
+                                <option value="transparent">Transparent</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="panel-section">
+                    <h2>Export</h2>
+                    <div class="export-controls">
+                        <button id="download-btn" class="download-btn">
+                            ⬇️ Download as PNG
+                        </button>
+                        <button id="reset-btn" class="reset-btn">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
